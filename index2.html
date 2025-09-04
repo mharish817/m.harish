@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Personal portfolio website for showcasing projects, skills, and experience." />
+  <title>Harish — Portfolio</title>
+  <style>
+    /* ===== CSS RESET (trimmed) ===== */
+    *,*::before,*::after{box-sizing:border-box}
+    *{margin:0}
+    html:focus-within{scroll-behavior:smooth}
+    body{min-height:100vh;line-height:1.6;text-rendering:optimizeLegibility}
+    img,svg,video,canvas{max-width:100%;display:block}
+    input,button,textarea,select{font:inherit}
+
+    /* ===== THEME ===== */
+    :root{
+      --bg: #0b0f14;
+      --bg-soft: #0f1621;
+      --surface: #121a26;
+      --text: #e5ecf4;
+      --muted: #a3b3c6;
+      --primary: #7cc0ff;
+      --primary-600: #4aa7ff;
+      --accent: #a78bfa; /* purple */
+      --ok: #34d399; /* green */
+      --warn: #f59e0b; /* amber */
+      --danger: #ef4444; /* red */
+      --border: #223249;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f7fafc;--bg-soft:#f1f5f9;--surface:#ffffff;--text:#0b1220;--muted:#475569;--primary:#2563eb;--primary-600:#1d4ed8;--accent:#7c3aed;--border:#e2e8f0;--shadow:0 10px 30px rgba(2,6,23,.08)
+      }
+    }
+
+    body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-soft) 120%);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif}
+
+    a{color:var(--primary);text-decoration:none}
+    a:hover{color:var(--primary-600)}
+
+    .container{width:min(1100px,92%);margin-inline:auto}
+
+    /* ===== NAV ===== */
+    header{position:sticky;top:0;z-index:40;background:rgba(14,18,27,.7);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:12px;align-items:center;font-weight:700;letter-spacing:.5px}
+    .logo{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%, var(--primary), var(--accent));box-shadow:0 0 0 3px rgba(124,192,255,.2)}
+    .nav ul{display:flex;gap:22px;list-style:none}
+    .nav a{padding:8px 10px;border-radius:10px}
+    .nav a:hover{background:rgba(124,192,255,.1)}
+
+    /* ===== HERO ===== */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;padding:72px 0}
+    .hero h1{font-size:clamp(2rem,5vw,3rem);line-height:1.2;margin-bottom:14px}
+    .hero p{color:var(--muted);font-size:1.05rem;margin-bottom:22px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);box-shadow:var(--shadow);transition:transform .08s ease,box-shadow .2s ease}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:white;border:none}
+
+    .stats{display:flex;gap:18px;margin-top:18px}
+    .chip{padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.02);font-size:.9rem}
+
+    .portrait{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);position:relative}
+    .portrait img{aspect-ratio:4/5;object-fit:cover}
+    .ring{position:absolute;inset:auto auto 14px 14px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);border:1px solid var(--border);font-size:.9rem}
+
+    /* ===== SECTION WRAPPER ===== */
+    section{padding:44px 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}
+    .section-head h2{font-size:1.6rem}
+    .muted{color:var(--muted)}
+
+    /* ===== CARDS ===== */
+    .grid{display:grid;gap:18px}
+    .grid.auto-fit{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .card h3{font-size:1.1rem;margin-bottom:8px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .tag{font-size:.85rem;border:1px solid var(--border);padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.03)}
+
+    /* ===== TIMELINE ===== */
+    .timeline{position:relative;margin:10px 0}
+    .timeline::before{content:"";position:absolute;left:11px;top:0;bottom:0;width:2px;background:linear-gradient(var(--border),transparent 10%, var(--border) 90%)}
+    .tl-item{position:relative;padding-left:38px;margin:18px 0}
+    .tl-dot{position:absolute;left:6px;top:.3rem;width:12px;height:12px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px rgba(124,192,255,.18)}
+
+    /* ===== CONTACT ===== */
+    form{display:grid;gap:12px}
+    input,textarea{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:12px;padding:12px}
+    textarea{min-height:120px}
+
+    /* ===== FOOTER ===== */
+    footer{padding:28px 0;color:var(--muted);border-top:1px solid var(--border)}
+
+    /* ===== UTIL ===== */
+    .flex{display:flex;gap:12px;align-items:center}
+    .right{margin-left:auto}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr;gap:22px}
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Header / Nav ===== -->
+  <header aria-label="Main Navigation">
+    <div class="container nav">
+      <div class="brand">
+        <div aria-hidden="true" class="logo"></div>
+        <span>Harish</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="btn" href="#resume" onclick="downloadResume(event)">Resume</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <main class="container">
+    <section class="hero" id="home">
+      <div>
+        <span class="chip" aria-label="Role">18 y/o Frontend Engineer</span>
+        <h1>Building delightful web experiences that solve real problems.</h1>
+        <p>I'm Harish, a developer who blends clean code with sharp UX. I care about performance, accessibility, and craft. Based anywhere, working everywhere.</p>
+        <div class="flex" style="margin-top:8px">
+          <a class="btn primary" href="#projects">View Projects
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+        <div class="stats">
+          <span class="chip">Age: 18</span>
+          <span class="chip">5+ yrs coding</span>
+          <span class="chip">20+ projects</span>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="https://images.unsplash.com/photo-1544006659-f0b21884ce1d?q=80&w=1200&auto=format&fit=crop" alt="Portrait placeholder" loading="lazy" />
+        <span class="ring">Open to work</span>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p class="muted">A few things I've built recently.</p>
+      </div>
+      <div class="grid auto-fit">
+        <!-- Card 1 -->
+        <article class="card">
+          <div class="flex" style="justify-content:space-between">
+            <h3>Acme Analytics</h3>
+            <span class="chip" title="Open Source">Open Source</span>
+          </div>
+          <p class="muted">A privacy-first analytics dashboard with real-time streaming charts and role-based access.</p>
+          <div class="tags">
+            <span class="tag">TypeScript</span>
+            <span class="tag">React</span>
+            <span class="tag">WebSockets</span>
+            <span class="tag">Postgres</span>
+          </div>
+          <div class="flex" style="margin-top:12px">
+            <a class="btn" href="#" aria-label="Live demo">Live</a>
+            <a class="btn" href="#" aria-label="Source code">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card">
+          <div class="flex" style="justify-content:space-between">
+            <h3>SnapShop</h3>
+            <span class="chip" title="Featured">Featured</span>
+          </div>
+          <p class="muted">Headless e‑commerce storefront with blazing load times and smart search.</p>
+          <div class="tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">Edge Runtime</span>
+            <span class="tag">Algolia</span>
+          </div>
+          <div class="flex" style="margin-top:12px">
+            <a class="btn" href="#">Case Study</a>
+            <a class="btn" href="#">GitHub</a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <div class="flex" style="justify-content:space-between">
+            <h3>FlowForm</h3>
+          </div>
+          <p class="muted">A form engine that renders JSON schemas into accessible forms with validation.</p>
+          <div class="tags">
+            <span class="tag">Svelte</span>
+            <span class="tag">Zod</span>
+            <span class="tag">A11y</span>
+          </div>
+          <div class="flex" style="margin-top:12px">
+            <a class="btn" href="#">Live</a>
+            <a class="btn" href="#">Docs</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <p class="muted">Tools and technologies I work with daily.</p>
+      </div>
+      <div class="grid auto-fit">
+        <div class="card">
+          <h3>Frontend</h3>
+          <p class="muted">HTML5, CSS3, JavaScript/TypeScript, React, Next.js, Svelte, Vite</p>
+          <div class="tags">
+            <span class="tag">Accessibility</span>
+            <span class="tag">Performance</span>
+            <span class="tag">Design Systems</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Backend</h3>
+          <p class="muted">Node.js, Express, PostgreSQL, Prisma, GraphQL, REST</p>
+          <div class="tags">
+            <span class="tag">Auth</span>
+            <span class="tag">Caching</span>
+            <span class="tag">Testing</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>DevOps</h3>
+          <p class="muted">Docker, CI/CD, GitHub Actions, Vercel, Netlify, AWS (S3, CloudFront)</p>
+          <div class="tags">
+            <span class="tag">Monitoring</span>
+            <span class="tag">Observability</span>
+            <span class="tag">CDN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Experience Timeline ===== -->
+    <section id="experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <p class="muted">Places I've worked and what I did there.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <h3>Senior Frontend Engineer · Acme Corp</h3>
+          <p class="muted">2023 — Present</p>
+          <p>Led a migration to a design‑system powered monorepo, cut bundle size by 38% and improved Core Web Vitals across key pages.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <h3>Frontend Engineer · Pixel Labs</h3>
+          <p class="muted">2021 — 2023</p>
+          <p>Built an analytics dashboard used by 30k+ users; introduced component testing and accessibility checks.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" aria-hidden="true"></div>
+          <h3>Web Developer · Freelance</h3>
+          <p class="muted">2019 — 2021</p>
+          <p>Delivered 15+ client sites end‑to‑end: requirements, design, dev, deploy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p class="muted">Have a project or want to say hi?</p>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr .9fr;gap:22px">
+        <div class="card">
+          <form onsubmit="submitForm(event)">
+            <label class="sr-only
